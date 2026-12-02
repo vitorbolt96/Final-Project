@@ -67,7 +67,14 @@ public class Game implements GameRM<Game> {
 	}
 
 	public void randomPlay() {
-		// Gerar jogadas aleatorias
+		int row = (int) (Math.random() * 10);
+		int col = (int) (Math.random() * 10);
+
+		while(opponentMatrix[row][col] == '•' || opponentMatrix[row][col] == 'X'){
+			row = (int) (Math.random() * 10);
+			col = (int) (Math.random() * 10);
+		}
+		manualPlayAt(row, col);
 	}
 
 
