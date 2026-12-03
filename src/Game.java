@@ -77,21 +77,40 @@ public class Game implements GameRM<Game> {
 		manualPlayAt(row, col);
 	}
 
+	public void opponentPlay(){
+		int row = (int) (Math.random() * 10);
+		int col = (int) (Math.random() * 10);
 
-	public boolean isOver() {
-		// TODO Por implementar
-		return false;
+		while(playerMatrix[row][col] == '•' || playerMatrix[row][col] == 'X'){
+			row = (int) (Math.random() * 10);
+			col = (int) (Math.random() * 10);
+		}
+		char letterCol = (char) ('A' + col);
+		int numberRow = row + 1;
+
+		if(playerMatrix[row][col] == ' '){
+			playerMatrix[row][col] = '•';
+			IO.println("O oponente jogou em " + letterCol + numberRow + " e acertou a água!");
+		}
+		if (playerMatrix[row][col] >= '1' && playerMatrix[row][col] >= '5'){
+			char shipType = playerMatrix[row][col];
+			playerMatrix[row][col] = 'X';
+			IO.println("O oponente jogou em " + letterCol + numberRow + "e acertou um barco de " + shipType + " comprimento!");
+		}
 	}
 
 	public boolean playerWon() {
-		// Utilizador a vencer
-		return false;
+		return !hasShips(opponentMatrix);
 	}
 
 	public boolean opponentWon() {
-		// Oponente a vencer
-		return false;
+		return !hasShips(playerMatrix);
 	}
+
+	public boolean isOver() {
+		return playerWon() || opponentWon();
+	}
+
 
 	public void loadFrom(String filename) {
 		// TODO Por implementar
@@ -114,6 +133,16 @@ public class Game implements GameRM<Game> {
 			}
 		}
 		return copy;
+	}
+
+	static boolean hasShips(char[][] matrix){
+		for(int i = 0; i < 10; i++){
+			for(int j = 0; j < 10; j++){
+				if(matrix[i][j] >= '1' && matrix[i][j] <= '5')
+					return true;
+			}
+		}
+		return false;
 	}
 
 	static void main() {
