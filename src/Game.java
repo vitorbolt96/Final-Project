@@ -1,3 +1,8 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.util.Scanner;
+
 public class Game implements GameRM<Game> {
 
 	public final static char WATER_CHAR = ' ';
@@ -112,12 +117,44 @@ public class Game implements GameRM<Game> {
 	}
 
 
-	public void loadFrom(String filename) {
-		// TODO Por implementar
+	public void loadFrom(String filename){
+		if(filename == null){
+			filename = "lastGame.txt";
+		}
+		try {
+			PrintWriter writer = new PrintWriter(new File(filename));
+
+			for(int i= 0; i < 10; i++){
+				for(int j = 0; j < 10; j++){
+					writer.print(playerMatrix[i][j]);
+				}
+			}
+			writer.println();
+
+			for(int i= 0; i < 10; i++){
+				for(int j = 0; j < 10; j++){
+					writer.print(opponentMatrix[i][j]);
+				}
+			}
+			writer.close();
+		} catch (FileNotFoundException e){
+			IO.println("Erro ao escrever no ficheiro" + filename);
+		}
 	}
 
 	public void save(String filename) {
-		// TODO Por implementar
+		if(filename == null){
+			filename = "lastGame.txt";
+		}
+		try {
+			Scanner scanner = new Scanner(new File(filename));
+
+			for(int i = 0; i < 10; i++){
+				for(int j = 0; i < 10; j++){
+
+				}
+			}
+		}
 	}
 
 	public Game createNewGame() {
