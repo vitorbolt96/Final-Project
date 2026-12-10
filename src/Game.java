@@ -150,10 +150,28 @@ public class Game implements GameRM<Game> {
 			Scanner scanner = new Scanner(new File(filename));
 
 			for(int i = 0; i < 10; i++){
-				for(int j = 0; i < 10; j++){
-
+				if(scanner.hasNextLine()){
+					String line = scanner.nextLine();
+					for(int j = 0; j < 10 && j < line.length(); j++){
+					playerMatrix[i][j] = line.charAt(j);
+					}
 				}
 			}
+			if(scanner.hasNextLine()){
+				scanner.nextLine();
+			}
+
+			for(int i = 0; i < 10; i++){
+				if(scanner.hasNextLine()){
+					String line = scanner.nextLine();
+					for(int j = 0; j < 10 && j < line.length(); j++){
+						opponentMatrix[i][j] = line.charAt(j);
+					}
+				}
+			}
+
+		} catch (FileNotFoundException e){
+			IO.println("Erro ao carregar o ficheiro " + filename);
 		}
 	}
 
