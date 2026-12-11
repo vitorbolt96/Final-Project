@@ -175,9 +175,86 @@ public class Game implements GameRM<Game> {
 		}
 	}
 
+	private static char[][] generateRandomBoard() {
+		char[][] board = new char[10][10];
+
+		for (int i = 0; i < 10; i++) {
+			for (int j = 0; j < 10; j++) {
+				board[i][j] = ' ';
+			}
+		}
+
+		int[] shipSizes = {5, 4, 3, 2, 2, 1, 1, 1, 1};
+
+		for (int size : shipSizes) {
+			boolean placed = false;
+
+			while (!placed) {
+				int row = (int) (Math.random() * 10);
+				int col = (int) (Math.random() * 10);
+
+				boolean isHorizontal = false;
+				if (Math.random() < 0.5) {
+					isHorizontal = true;
+				}
+
+				boolean canPlace = true;
+
+				for (int k = 0; k < size; k++) {
+					int r = row;
+					int c = col;
+
+					if (isHorizontal) {
+						c = col + k;
+					} else {
+						r = row + k;
+					}
+
+					if (r < 0 || r >= 10 || c < 0 || c >= 10) {
+						canPlace = false;
+					} else {
+
+						for (int i = r - 1; i <= r + 1; i++) {
+							for (int j = c - 1; j <= c + 1; j++) {
+								if (i >= 0 && i < 10 && j >= 0 && j < 10) {
+									if (board[i][j] != ' ') {
+										canPlace = false;
+									}
+								}
+							}
+						}
+					}
+				}
+
+				if (canPlace) {
+					char shipChar = (char) ('0' + size);
+
+					for (int k = 0; k < size; k++) {
+						int r = row;
+						int c = col;
+
+						if (isHorizontal) {
+							c = col + k;
+						} else {
+							r = row + k;
+						}
+
+						board[r][c] = shipChar;
+					}
+
+					placed = true;
+				}
+			}
+		}
+
+		return board;
+	}
+
 	public Game createNewGame() {
-		// Criacao de um novo jogo
-		return null;
+		char[][] pBoard = generateRandomBoard();
+		char[][] oBoard = generateRandomBoard();
+
+		return new Game(pBoard, oBoard);
 	}
 
 	static char[][] copyMatrix(char[][] matrix) {

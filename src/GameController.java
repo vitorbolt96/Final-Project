@@ -4,7 +4,7 @@ public class GameController implements GameControllerRM<ColorImage> {
 	private Game game;
 
 	public GameController(Game game) {
-		// Parte do codigo onde vou inserir os controles da aplicacao
+		this.game = game;
 	}
 
 	public ColorImage getImage() {
