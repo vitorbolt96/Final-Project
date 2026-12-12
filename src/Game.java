@@ -66,7 +66,7 @@ public class Game implements GameRM<Game> {
 		if(opponentMatrix[row][col] >= '1' && opponentMatrix[row][col] <= '5'){
 			char boatType = opponentMatrix[row][col];
 			opponentMatrix[row][col] = 'X';
-			IO.println("O barco de " + boatType + "de comprimento foi atingido!");
+			IO.println("O barco de " + boatType + " de comprimento foi atingido!");
 		}
 		// Criar verificacao de se o barco afundou
 	}
@@ -97,10 +97,10 @@ public class Game implements GameRM<Game> {
 			playerMatrix[row][col] = '•';
 			IO.println("O oponente jogou em " + letterCol + numberRow + " e acertou a água!");
 		}
-		if (playerMatrix[row][col] >= '1' && playerMatrix[row][col] >= '5'){
+		if (playerMatrix[row][col] >= '1' && playerMatrix[row][col] <= '5'){
 			char shipType = playerMatrix[row][col];
 			playerMatrix[row][col] = 'X';
-			IO.println("O oponente jogou em " + letterCol + numberRow + "e acertou um barco de " + shipType + " comprimento!");
+			IO.println("O oponente jogou em " + letterCol + numberRow + " e acertou um barco de " + shipType + " comprimento!");
 		}
 	}
 
@@ -116,33 +116,38 @@ public class Game implements GameRM<Game> {
 		return playerWon() || opponentWon();
 	}
 
-
-	public void loadFrom(String filename){
-		if(filename == null){
+	public void save(String filename) {
+		if (filename == null) {
 			filename = "lastGame.txt";
 		}
+
 		try {
 			PrintWriter writer = new PrintWriter(new File(filename));
 
-			for(int i= 0; i < 10; i++){
-				for(int j = 0; j < 10; j++){
+			for (int i = 0; i < 10; i++) {
+				for (int j = 0; j < 10; j++) {
 					writer.print(playerMatrix[i][j]);
 				}
+				writer.println();
 			}
-			writer.println();
 
-			for(int i= 0; i < 10; i++){
-				for(int j = 0; j < 10; j++){
+			writer.println("-------------------");
+
+			for (int i = 0; i < 10; i++) {
+				for (int j = 0; j < 10; j++) {
 					writer.print(opponentMatrix[i][j]);
 				}
+				writer.println();
 			}
+
 			writer.close();
-		} catch (FileNotFoundException e){
-			IO.println("Erro ao escrever no ficheiro" + filename);
+
+		} catch (FileNotFoundException e) {
+			IO.println("Erro ao escrever no ficheiro " + filename);
 		}
 	}
 
-	public void save(String filename) {
+	public void loadFrom(String filename) {
 		if(filename == null){
 			filename = "lastGame.txt";
 		}
